@@ -2,7 +2,7 @@
   description = "Zipa development environment with CUDA support";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -31,7 +31,6 @@
 
           buildInputs = with pkgs; [
             pythonEnv
-            git
 
             # CUDA dependencies
             cudaPackages.cudatoolkit
@@ -48,6 +47,8 @@
             # For k2 and other compiled packages
             sox
             ffmpeg
+
+            go-task
 
             # Optional: conda if you prefer
             # conda
