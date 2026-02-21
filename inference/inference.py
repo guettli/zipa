@@ -63,7 +63,7 @@ def main():
             probs = np.exp(log_probs)
             def fmt_token(idx, prob):
                 raw = vocab.get(idx, f"<{idx}>")
-                char = "␣" if raw in ("<blk>", "▁") else raw
+                char = "⎵" if raw in ("<blk>", "▁") else raw
                 pct = min(int(prob * 100), 99)
                 return f"{char}:{pct:02d}"
             lines = []
